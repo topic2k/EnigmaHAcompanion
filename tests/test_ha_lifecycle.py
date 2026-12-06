@@ -1,9 +1,11 @@
 """Setup/unload and flow import checks with minimal HA interfaces."""
+import asyncio
 import importlib.util
 import json
 from pathlib import Path
 import sys
 import tempfile
+import threading
 import types
 import unittest
 from unittest.mock import AsyncMock, patch
@@ -124,6 +126,7 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
             http=types.SimpleNamespace(
             async_register_static_paths=AsyncMock(), register_view=lambda view: views.append(view)),
             registry=registry, device_registry=device_registry)
+        hass.async_add_executor_job = asyncio.to_thread
         spec = importlib.util.spec_from_file_location("eha_lifecycle_test", BUNDLE / "__init__.py",
                                                       submodule_search_locations=[str(BUNDLE)])
         module = importlib.util.module_from_spec(spec)
@@ -138,7 +141,17 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
             stale_device_id = next((device.id for device in device_entries
                                     if (module.DOMAIN, module.DOMAIN) in device.identifiers
                                     and device.sw_version != module.VERSION), None)
-            self.assertTrue(await module.async_setup_entry(hass, entry))
+            panel_read_threads = []
+            read_bytes = Path.read_bytes
+            def track_panel_read(path):
+                if path.name == "panel.js":
+                    panel_read_threads.append(threading.get_ident())
+                return read_bytes(path)
+            event_loop_thread = threading.get_ident()
+            with patch.object(Path, "read_bytes", track_panel_read):
+                self.assertTrue(await module.async_setup_entry(hass, entry))
+            self.assertTrue(panel_read_threads)
+            self.assertNotIn(event_loop_thread, panel_read_threads)
             self.assertEqual(device_registry.calls[0]["identifiers"], {(module.DOMAIN, module.DOMAIN)})
             self.assertEqual(device_registry.calls[0]["config_entry_id"], entry.entry_id)
             self.assertEqual(device_registry.calls[0]["sw_version"], module.VERSION)
