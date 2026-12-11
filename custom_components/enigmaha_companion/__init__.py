@@ -79,10 +79,12 @@ async def async_setup_entry(hass, entry):
     async with runtime.updates.lock:
         await runtime.updates.refresh()
     await runtime.repairs.sync()
+    module_url = await hass.async_add_executor_job(
+        _panel_module_url, Path(__file__).parent / "panel.js")
     await panel_custom.async_register_panel(
         hass, frontend_url_path=DOMAIN, webcomponent_name="enigmaha-panel",
         sidebar_title="EnigmaHA Companion", sidebar_icon="mdi:remote-tv",
-        module_url=_panel_module_url(Path(__file__).parent / "panel.js"),
+        module_url=module_url,
         require_admin=True,
     )
     return True
