@@ -85,7 +85,8 @@ diff -r ../../zip-release ../../zip-local
 
 If `SOURCE_DATE_EPOCH` is set, the build uses that time and permissions `0644`
 for all ZIP entries. The release workflow sets it to the commit time. Releases
-built this way rebuild byte for byte, including the ZIPs:
+built this way rebuild byte for byte, including the ZIPs. To do so, run this in
+the project root instead of the first `python3 tools/build.py`:
 
 ```console
 SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" python3 tools/build.py

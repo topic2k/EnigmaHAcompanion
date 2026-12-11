@@ -90,7 +90,8 @@ diff -r ../../zip-release ../../zip-local
 Ist `SOURCE_DATE_EPOCH` gesetzt, verwendet der Build diesen Zeitpunkt und die
 Dateirechte `0644` für alle ZIP-Einträge. Der Release-Workflow setzt ihn auf die
 Commit-Zeit. Releases, die so gebaut wurden, lassen sich vollständig bytegleich
-nachbauen:
+nachbauen. Dafür im Projektverzeichnis statt des ersten `python3 tools/build.py`
+aufrufen:
 
 ```console
 SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" python3 tools/build.py
