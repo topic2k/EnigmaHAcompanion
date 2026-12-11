@@ -240,10 +240,9 @@ class CompanionScreen(Screen):
         if command["action"] == SELECT_ACTION:
             prompt = self.t("„{label}“ auf „{option}“ setzen?", label=safe_text(node["label"]),
                             option=safe_text(command["option"]))
-        elif self.states.get(node["entity_id"], {}).get("state") == "on":
-            prompt = self.t("„{label}“ ausschalten?", label=safe_text(node["label"]))
         else:
-            prompt = self.t("„{label}“ einschalten?", label=safe_text(node["label"]))
+            # Neutral like the hotkey: the state can change while the prompt is open.
+            prompt = self.t("„{label}“ umschalten?", label=safe_text(node["label"]))
         self.timer.stop()
         self.busy = True
         generation = self.generation

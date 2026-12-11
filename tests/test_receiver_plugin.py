@@ -715,7 +715,7 @@ class ReceiverTests(unittest.TestCase):
         (callback, box, prompt), options = self.dialogs.pop()
         self.assertIs(box, PLUGIN.MessageBox)
         self.assertEqual(options, {"type": PLUGIN.MessageBox.TYPE_YESNO, "default": False})
-        self.assertEqual(prompt, "„Deckenlicht“ einschalten?")
+        self.assertEqual(prompt, "„Deckenlicht“ umschalten?")
         self.assertEqual(self.pending, [])
         self.assertTrue(self.screen.busy)
         self.press("ok")
