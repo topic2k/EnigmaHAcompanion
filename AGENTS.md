@@ -19,6 +19,10 @@
   Tests vor Übergabe passend zur Änderung ausführen.
 - Keine Informationen zu ausgeführten Tests oder deren Erfolg bzw. Fehlschlag in
   Changelogs, Dokumentation oder Release-Informationen aufnehmen.
+- Release-Informationen zweisprachig verfassen, zuerst auf Englisch und dann
+  auf Deutsch. Ganz oben `[Zur deutschen Fassung](#deutsch)` einfügen. Die
+  Sprachfassungen mit einer horizontalen Markdown-Linie (`---`) trennen und die
+  deutsche Überschrift als `## <a id="deutsch"></a>Deutsch` schreiben.
 - Release-Informationen enthalten nur kurze Zusammenfassungen der Änderungen,
   gruppiert nach „Allgemein“, „Home Assistant“ (nur HA betreffend) und „Receiver“
   (nur Receiver betreffend). Leere Gruppen weglassen. Innerhalb jeder Gruppe zuerst
